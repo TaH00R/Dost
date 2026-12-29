@@ -9,6 +9,16 @@ import { follow, share } from '../share.js';
 import init, { Dost } from '../wasm/dost.js';
 
 const $ = (id) => document.getElementById(id);
+
+// Firefox does not look only at normal windows here, so in its own small window Dost would find itself. In the sidebar, this is the window around it.
+if (globalThis.browser?.sidebarAction) {
+  chrome.windows.getLastFocused = async () => {
+    const here = await chrome.windows.getCurrent({ populate: true });
+    if (here.type === 'normal') return here;
+    const tabs = await chrome.tabs.query({ active: true, windowType: 'normal' });
+    return { tabs: tabs.sort((a, b) => b.lastAccessed - a.lastAccessed).slice(0, 1) };
+  };
+}
 const [settings] = await Promise.all([chrome.storage.local.get(null), init()]);
 const speaker = new Speaker();
 const mascot = bird(document.querySelector('.bird'), { branch: false, voice: () => speaker.level });

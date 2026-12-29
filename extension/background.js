@@ -2,19 +2,24 @@
 // itself runs in the panel.
 import init, { Shared } from './wasm/dost.js';
 
+// Firefox has a sidebar in place of the side panel.
+const sidebar = globalThis.browser?.sidebarAction;
+
 const PERIOD = { none: undefined, daily: 1440, weekly: 10080 };
 
 const saved = async () => (await chrome.storage.local.get('later')).later || [];
 
 chrome.runtime.onInstalled.addListener(({ reason }) => {
-  chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+  if (!sidebar) chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
   if (reason === 'install') chrome.runtime.openOptionsPage();
 });
 
+if (sidebar) chrome.action.onClicked.addListener(() => sidebar.toggle());
+
 chrome.commands.onCommand.addListener((command, tab) => {
   if (command !== 'talk') return;
-  // Chrome opens the panel only during the key press, so do not wait for anything before this call.
-  chrome.sidePanel.open({ windowId: tab?.windowId ?? chrome.windows.WINDOW_ID_CURRENT })
+  // The browser opens the panel only during the key press, so do not wait for anything before this call.
+  (sidebar ? sidebar.open() : chrome.sidePanel.open({ windowId: tab?.windowId ?? chrome.windows.WINDOW_ID_CURRENT }))
     .catch((error) => console.warn('Could not open the panel:', error.message));
   // A panel that is already open starts or stops listening. A new one starts by itself.
   chrome.runtime.sendMessage({ type: 'talk' }).catch(() => {});
@@ -25,8 +30,7 @@ const ring = (task) => chrome.notifications.create(task.id, {
   iconUrl: chrome.runtime.getURL('app/icons/128.png'),
   title: 'Dost: it is time',
   message: task.task,
-  buttons: [{ title: 'Open Dost' }],
-  requireInteraction: true,
+  ...(!sidebar && { buttons: [{ title: 'Open Dost' }], requireInteraction: true }), // Firefox knows neither.
 });
 
 // One alarm for each saved task. A task that Dost took or the user removed loses its alarm and its notification.
@@ -103,4 +107,4 @@ function open(id) {
   chrome.windows.create({ url: 'extension/panel/panel.html', type: 'popup', width: 400, height: 680 });
 }
 chrome.notifications.onClicked.addListener(open);
-chrome.notifications.onButtonClicked.addListener(open);
+chrome.notifications.onButtonClicked?.addListener(open);
