@@ -4,9 +4,9 @@
   <p><strong>A voice assistant for the apps and websites you already use.</strong></p>
   <p>Speak in 23 languages, including mixed speech. Hear replies in 11.</p>
   <p>
-    <a href="https://dost-friend.vercel.app/"><strong>Download Dost</strong></a> ·
+    <a href="https://dost.live/"><strong>Download Dost</strong></a> ·
     <a href="https://youtu.be/Reb--sxGWyQ">Watch the release video</a> ·
-    <a href="https://dost-friend.vercel.app/#try">Try the inbox demo</a> ·
+    <a href="https://dost.live/#try">Try the inbox demo</a> ·
     <a href="https://github.com/SayanNnd/Dost/releases/tag/v1.0">v1.0 release notes</a> ·
     <a href="docs/PRIVACY.md">Privacy</a>
   </p>
@@ -26,7 +26,7 @@ Say that in Hinglish with your inbox open. Dost reads the page, opens Compose, f
 
 ## Downloads
 
-Choose a **v1.0** build below or [let the website pick one for this device](https://dost-friend.vercel.app/). The public builds come from `main`. The desktop app displays **1.1.0**. See [all releases](https://github.com/SayanNnd/Dost/releases) for earlier builds or [build from source](#build-and-test-from-source) to test this checkout.
+Choose a **v1.0** build below or [let the website pick one for this device](https://dost.live/). The public builds come from `main`. The desktop app displays **1.1.0**. See [all releases](https://github.com/SayanNnd/Dost/releases) for earlier builds or [build from source](#build-and-test-from-source) to test this checkout.
 
 | Platform | Download | What to expect |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Choose a **v1.0** build below or [let the website pick one for this device](http
 | Android 11+ · Preview | [Android APK](https://github.com/SayanNnd/Dost/releases/download/v1.0/Dost-v1.0.0-android-preview.apk) | Talk or type in chat. Controlling other apps requires the Dost accessibility service. |
 
 > [!IMPORTANT]
-> The [Dost Noncommercial License 1.1](#license) prohibits commercial use and AI training on new work and covers v1.0. Dost v0.4 retains its [MIT license](https://github.com/SayanNnd/Dost/blob/v0.4/LICENSE). Live requests require a [Sarvam API key](https://indus.sarvam.ai/key-management) and may incur charges. To explore without a key, [play the scripted demo](https://dost-friend.vercel.app/#try) or [run the local preview](#verify-the-results).
+> The [Dost Noncommercial License 1.1](#license) prohibits commercial use and AI training on new work and covers v1.0. Dost v0.4 retains its [MIT license](https://github.com/SayanNnd/Dost/blob/v0.4/LICENSE). Live requests require a [Sarvam API key](https://indus.sarvam.ai/key-management) and may incur charges. To explore without a key, [play the scripted demo](https://dost.live/#try) or [run the local preview](#verify-the-results).
 
 ## Screenshots
 
