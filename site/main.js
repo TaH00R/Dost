@@ -29,7 +29,9 @@ const short = (language) => language.code.split('-')[0];
 function theme(name) {
   root.dataset.theme = name;
   $('theme').textContent = name === 'dark' ? 'Light' : 'Dark';
-  if ($('inbox').contentDocument) $('inbox').contentDocument.documentElement.dataset.theme = name;
+  // On a slow line the inbox has no first element yet. It gets the theme again when it is there.
+  const inbox = $('inbox').contentDocument?.documentElement;
+  if (inbox) inbox.dataset.theme = name;
   $('theme').setAttribute('aria-label', name === 'dark' ? 'Use light colours' : 'Use dark colours');
 }
 $('theme').removeAttribute('aria-pressed');
