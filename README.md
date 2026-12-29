@@ -5,10 +5,13 @@
   <p>Speak in 23 languages, including mixed speech. Hear replies in 11.</p>
   <p>
     <a href="https://dost-friend.vercel.app/"><strong>Download Dost</strong></a> ·
-    <a href="https://dost-friend.vercel.app/#try">Watch the inbox demo</a> ·
+    <a href="https://youtu.be/Reb--sxGWyQ">Watch the release video</a> ·
+    <a href="https://dost-friend.vercel.app/#try">Try the inbox demo</a> ·
     <a href="https://github.com/SayanNnd/Dost/releases/tag/v1.0">v1.0 release notes</a> ·
     <a href="docs/PRIVACY.md">Privacy</a>
   </p>
+  <a href="https://youtu.be/Reb--sxGWyQ"><img src="docs/media/dost.webp" width="800" alt="Short silent film: Dost sets a reminder in Hindi, asks before it sends a mail in Marathi, changes its bird in Kannada and warns about a scam call."></a>
+  <p><a href="https://youtu.be/Reb--sxGWyQ">Watch the full video with sound on YouTube</a></p>
 </div>
 
 **Turn “I’ll reply later” into a draft you can send now.**
@@ -19,7 +22,7 @@
 
 Say that in Hinglish with your inbox open. Dost reads the page, opens Compose, fills in the recipient and writes the message. With **Ask me every time** on, you review the draft in your own inbox. Say **yes** to send or **no** to leave it there.
 
-[Downloads](#downloads) · [Setup](#try-it) · [Practice inbox](#practice-inbox-demo) · [How it works](#how-sarvam-runs-the-task) · [Verification](#verify-the-results) · [Build from source](#build-and-test-from-source)
+[Downloads](#downloads) · [Screenshots](#screenshots) · [Setup](#try-it) · [Practice inbox](#practice-inbox-demo) · [How it works](#how-sarvam-runs-the-task) · [Verification](#verify-the-results) · [Build from source](#build-and-test-from-source)
 
 ## Downloads
 
@@ -34,6 +37,22 @@ Choose a **v1.0** build below or [let the website pick one for this device](http
 
 > [!IMPORTANT]
 > The [Dost Noncommercial License 1.1](#license) prohibits commercial use and AI training on new work and covers v1.0. Dost v0.4 retains its [MIT license](https://github.com/SayanNnd/Dost/blob/v0.4/LICENSE). Live requests require a [Sarvam API key](https://indus.sarvam.ai/key-management) and may incur charges. To explore without a key, [play the scripted demo](https://dost-friend.vercel.app/#try) or [run the local preview](#verify-the-results).
+
+## Screenshots
+
+These are the real screens of Dost with sample data, taken in the [local preview](#verify-the-results).
+
+| Welcome | Home |
+| --- | --- |
+| <img src="docs/media/welcome.webp" alt="The welcome tour says Namaste and shows six birds"> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/home-dark.webp"><img src="docs/media/home.webp" alt="Home shows the tokens and the estimated cost of the last seven days"></picture> |
+| **Chat in your own mix of languages** | **Work: a background job that ends in a PDF** |
+| <img src="docs/media/chat.webp" alt="A chat about dinner in Hinglish"> | <img src="docs/media/work.webp" alt="A finished background job that compared three laptops"> |
+| **Choose a bird, or make your own** | **Settings** |
+| <img src="docs/media/birds.webp" alt="The birds Bulbul, Neeli, Mithu, Gyani, Mayuri, Gauri and Mera Dost"> | <img src="docs/media/settings.webp" alt="The settings: bird and voice, talking, privacy, general, Sarvam and what Dost can do"> |
+
+| Asks before it sends | You type private values | Chrome extension | Android | Android chat |
+| --- | --- | --- | --- | --- |
+| <img src="docs/media/ask.webp" alt="Dost shows the mail and asks in Hindi if it may send it"> | <img src="docs/media/private.webp" alt="Dost asks for a password that only the field gets"> | <img src="docs/media/chrome.webp" alt="The side panel in Chrome asks before it sends a mail"> | <img src="docs/media/phone-home.webp" alt="Home on Android"> | <img src="docs/media/phone-chat.webp" alt="Chat on Android"> |
 
 ## Try it
 
